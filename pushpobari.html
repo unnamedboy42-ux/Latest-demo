@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>পুষ্পবাড়ি - এক্সক্লুসিভ শপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { 
+            --primary: #10b981; 
+            --primary-dark: #059669;
+            --primary-light: #ecfdf5;
+            --drawer-grad: linear-gradient(180deg, #064e3b 0%, #10b981 100%);
+            --accent: #f59e0b; 
+            --text-main: #1e293b; 
+            --text-sub: #64748b; 
+            --bg: #f8fafc; 
+            --white: #ffffff; 
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            background: var(--bg); 
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm-20 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z' fill='%20b981' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            margin: 0; 
+            padding-bottom: 90px; 
+            color: var(--text-main); 
+            overflow-x: hidden; 
+        }
+
+        header { 
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 0 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            height: 75px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-circle {
+            width: 40px; height: 40px; 
+            overflow: hidden; border-radius: 12px; background: var(--white); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 2px solid var(--primary-light);
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .header-title h1 { font-size: 18px; margin: 0; color: var(--primary-dark); font-weight: 700; }
+
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        
+        .header-cart {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none; width: 42px; height: 42px; border-radius: 12px;
+            font-size: 18px; cursor: pointer; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .cart-badge {
+            position: absolute; top: -5px; right: -5px; 
+            background: var(--accent); color: white; 
+            font-size: 10px; width: 20px; height: 20px; 
+            border-radius: 50%; display: flex; align-items: center; 
+            justify-content: center; border: 2px solid var(--white);
+            font-weight: bold;
+        }
+
+        .menu-trigger {
+            background: var(--primary);
+            color: var(--white);
+            border: none; width: 42px; height: 42px; border-radius: 12px;
+            font-size: 18px; cursor: pointer; transition: var(--transition);
+        }
+
+        .drawer-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4); 
+            backdrop-filter: blur(4px); z-index: 4000; display: none; opacity: 0; transition: 0.3s;
+        }
+        .drawer {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 4001; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1); display: flex; flex-direction: column;
+        }
+        .drawer.open { right: 0; }
+        .drawer-header { 
+            background: var(--drawer-grad); 
+            padding: 40px 20px; 
+            color: white;
+            border-bottom-right-radius: 35px;
+        }
+        .drawer-header h3 { margin: 0; font-size: 20px; }
+        
+        .drawer-menu { list-style: none; padding: 20px 15px; margin: 0; flex: 1; }
+        .drawer-menu li { 
+            padding: 14px 15px; border-radius: 12px; margin-bottom: 10px; 
+            display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s;
+            color: var(--text-main); font-weight: 600;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+        }
+        .drawer-menu li i { width: 20px; color: var(--primary); font-size: 18px; }
+
+        .section-header { 
+            display: flex; align-items: center; gap: 10px; margin: 10px 0 20px;
+            padding: 0 5px;
+        }
+        .section-header span { width: 40px; height: 3px; background: var(--primary); border-radius: 10px; }
+
+        .slider-wrapper { padding: 15px 0; width: 100%; overflow: hidden; }
+        .slider-container { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 10px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+        .slide { min-width: 85%; height: 180px; position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--card-shadow); flex-shrink: 0; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); display: flex; padding: 12px 0 25px; border-top: 1px solid #f1f5f9; z-index: 2000; border-radius: 25px 25px 0 0; }
+        .nav-item { border: none; background: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-sub); font-family: inherit; font-weight: 600; font-size: 13px; }
+        .nav-item.active { color: var(--primary); }
+        
+        .search-bar { width: 100%; padding: 15px 15px 15px 45px; border: 1px solid #e2e8f0; border-radius: 15px; background: white; outline: none; margin-bottom: 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .card { background: white; border-radius: 20px; padding: 10px; box-shadow: var(--card-shadow); border: 1px solid #f1f5f9; }
+        .card img { width: 100%; height: 130px; object-fit: cover; border-radius: 15px; }
+        .card h3 { font-size: 15px; margin: 10px 0 5px; height: 40px; overflow: hidden; }
+        .price-new { color: var(--primary-dark); font-weight: 700; font-size: 17px; margin-bottom: 8px; display: block; }
+        .buy-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 10px; border-radius: 12px; font-weight: 600; }
+
+        /* FB Style Section Extra CSS */
+        .fb-post { background: white; border-radius: 20px; padding: 15px; margin-bottom: 20px; box-shadow: var(--card-shadow); border: 1px solid #f1f5f9; }
+        .fb-post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .fb-post-header img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--primary-light); }
+        .fb-post-header h4 { margin: 0; font-size: 15px; color: var(--text-main); }
+        .fb-post-header span { font-size: 12px; color: var(--text-sub); }
+        .fb-post-image { width: 100%; aspect-ratio: 1/1; border-radius: 15px; object-fit: cover; cursor: pointer; }
+        .fb-post-caption { font-size: 14px; margin: 12px 0; color: var(--text-main); line-height: 1.5; }
+
+        #modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px); z-index: 5000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: white; border-radius: 25px; width: 100%; max-width: 450px; padding: 25px; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        
+        .cart-item { display: flex; align-items: center; gap: 15px; padding: 12px; background: #f8fafc; border-radius: 15px; margin-bottom: 10px; border: 1px solid #f1f5f9; }
+        .cart-item img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { margin: 0; font-size: 14px; color: var(--text-main); }
+        .cart-item-info p { margin: 0; color: var(--primary); font-weight: 700; font-size: 14px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 12px 15px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-family: inherit; outline: none; transition: 0.2s; }
+        .form-group input:focus { border-color: var(--primary); background: var(--primary-light); }
+
+        .primary-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 15px; font-weight: 700; font-size: 16px; margin-top: 10px; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); }
+        
+        #toast-container { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); z-index: 6000; width: 80%; pointer-events: none; }
+        .toast { background: #1e293b; color: white; padding: 12px 20px; border-radius: 12px; margin-bottom: 10px; text-align: center; font-size: 14px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); animation: slideDown 0.3s forwards; }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .comment-slider { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .comment-item { cursor: pointer; } 
+    </style>
+</head>
+<body onload="initApp()">
+
+    <div id="toast-container"></div>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+    <div class="drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>হ্যালো ডিয়ার! 👋</h3>
+            <p>পুষ্পবাড়িতে আপনাকে স্বাগতম</p>
+        </div>
+        <ul class="drawer-menu">
+            <li onclick="openPage('home', document.querySelector('.nav-item')); toggleMenu();"><i class="fa-solid fa-house"></i> হোম পেজ</li>
+            <li onclick="openPage('about', null); toggleMenu();"><i class="fa-solid fa-leaf"></i> আমাদের সম্পর্কে</li>
+            <li onclick="window.location.href='https://wa.me/8801700000000';"><i class="fa-brands fa-whatsapp"></i> WhatsApp</li>
+            <li onclick="window.location.href='tel:01700000000';"><i class="fa-solid fa-phone"></i> কল করুন</li>
+        </ul>
+        <div style="padding: 20px; text-align: center; color: var(--text-sub); font-size: 12px;">
+            Version 2.5 | Developed by Xabbir
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-circle"><img src="https://i.ibb.co/tp7ZtXsj/1000065845.png" alt="Logo"></div>
+            <div class="header-title"><h1>পুষ্পবাড়ি</h1></div>
+        </div>
+        <div class="header-actions">
+            <button class="header-cart" onclick="openCart()">
+                <i class="fa-solid fa-shopping-basket"></i>
+                <div class="cart-badge" id="cart-count">0</div>
+            </button>
+            <button class="menu-trigger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="home" class="page active" style="padding: 10px 0;">
+        <div class="slider-wrapper">
+            <div class="slider-container" id="main-slider">
+                <div class="slide" style="background: #eee;"></div>
+            </div>
+        </div>
+        
+        <div style="padding: 0 20px;">
+            <div class="section-header"><span></span> <b>পুষ্পবাড়িতে স্বাগতম</b></div>
+            <div class="welcome-card" style="background: white; padding: 20px; border-radius: 20px; box-shadow: var(--card-shadow); text-align: center;">
+                <p style="margin:0; font-size: 15px;">প্রকৃতির কোলে নিজের অবসর সময় কাটাতে চলে আসুন পুষ্পবাড়িতে।</p>
+            </div>
+        </div>
+
+        <div class="comment-outer" style="margin-top: 25px;">
+            <div class="comment-box" style="margin: 0 20px; background: white; border-radius: 20px; height: 80px; overflow: hidden; box-shadow: var(--card-shadow); border: 1px solid #f1f5f9;">
+                <div class="comment-slider" id="comment-slider"></div>
+            </div>
+        </div>
+
+        <div style="padding: 0 20px; margin-top: 25px;">
+            <div class="section-header"><span></span> <b>পুষ্পবাড়ির আপডেট</b></div>
+            <div id="fb-feed-container">লোড হচ্ছে...</div>
+        </div>
+    </div>
+
+    <div id="shop" class="page" style="padding: 20px; display: none;">
+        <div class="section-header"><span></span> <b>চারা সংগ্রহশালা</b></div>
+        <div style="position: relative;">
+            <input type="text" id="search-input" class="search-bar" placeholder="কি গাছ খুঁজছেন?" oninput="filterProducts()">
+            <i class="fa-solid fa-search" style="position: absolute; left: 15px; top: 18px; color: var(--text-sub);"></i>
+        </div>
+        <div id="product-list" class="product-grid">লোড হচ্ছে...</div>
+    </div>
+
+    <div id="about" class="page" style="padding: 20px; display: none;">
+        <div class="section-header"><span></span> <b>আমাদের সম্পর্কে</b></div>
+        <div class="welcome-card" style="background: white; padding: 25px; border-radius: 20px; text-align: center; box-shadow: var(--card-shadow);">
+            <i class="fa-solid fa-leaf" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+            <h3>পুষ্পবাড়ি</h3>
+            <p>আপনার বাগানের বিশ্বস্ত চারা সংগ্রহশালা।</p>
+            <p>ঠিকানা: বকবান্ধা নামাপাড়া যাদুর চর, রৌমারী, কুড়িগ্রাম।</p>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="openPage('home', this)"><i class="fa-solid fa-house"></i><span>হোম</span></button>
+        <button class="nav-item" onclick="openPage('shop', this)"><i class="fa-solid fa-leaf"></i><span>শপ</span></button>
+        <button class="nav-item" onclick="getGoogleMapsDirection()"><i class="fa-solid fa-location-dot"></i><span>লোকেশন</span></button>
+    </nav>
+
+    <div id="modal">
+        <div class="modal-box" id="modalBox">
+            
+            <div id="cart-view">
+                <h3 style="text-align:center; margin-top:0;">আপনার ঝুড়ি 🛍️</h3>
+                <div id="cart-list" style="margin: 20px 0;"></div>
+                <div id="cart-summary" style="border-top: 2px dashed #eee; padding-top: 15px;"></div>
+                <button class="primary-btn" id="checkout-btn" onclick="showOrderForm()">অর্ডার নিশ্চিত করুন</button>
+            </div>
+
+            <div id="order-form" style="display:none">
+                <h3 style="text-align:center; margin-top:0;">অর্ডার ডিটেইলস 📝</h3>
+                <div class="form-group">
+                    <label>পূর্ণ নাম</label>
+                    <input type="text" id="uName" placeholder="উদা: সাব্বির আহমেদ">
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নাম্বার</label>
+                    <input type="tel" id="uPhone" placeholder="017XXXXXXXX">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>জেলা</label>
+                        <input type="text" id="uDist" placeholder="উদা: কুড়িগ্রাম">
+                    </div>
+                    <div class="form-group">
+                        <label>থানা</label>
+                        <input type="text" id="uThana" placeholder="উদা: রৌমারী">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>গ্রাম/এলাকা এবং বাড়ির নাম</label>
+                    <input type="text" id="uAddr" placeholder="সম্পূর্ণ ঠিকানা লিখুন">
+                </div>
+                <button class="primary-btn" onclick="sendOrder()">অর্ডার প্লেস করুন</button>
+            </div>
+
+            <div id="product-detail-view" style="display:none; text-align: center;">
+                <img id="detail-img" style="width: 100%; border-radius: 20px; height: 220px; object-fit: cover; box-shadow: var(--card-shadow);">
+                <h2 id="detail-name" style="margin: 15px 0 5px;"></h2>
+                <span id="detail-price" class="price-new" style="font-size: 22px;"></span>
+                <button class="primary-btn" id="add-from-detail">কার্টে যোগ করুন</button>
+            </div>
+
+            <button onclick="closeModal()" style="width: 100%; border: none; background: #f1f5f9; padding: 12px; margin-top: 15px; border-radius: 12px; font-weight: 700; color: var(--text-sub);">ফিরে যান</button>
+        </div>
+    </div>
+
+    <div id="fb-lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9000; align-items:center; justify-content:center;" onclick="this.style.display='none'">
+        <img src="" id="lightbox-img" style="max-width:90%; max-height:80%; border-radius:10px;">
+    </div>
+
+    <script>
+        let cart = [];
+        let allProducts = [];
+        const shopSheetID = '1mxxpJy8IG6GFiqJn9EnHEoH-cWvHzx1RQjDtvPLA-v4';
+        const commentSheetID = '1LT5_NSl3JVB1OVdWWR0WOmnEVhX5bZa2mtK73oT6AeE';
+        const sliderSheetID = '1S2w6XCAsWNQmTTN8YtVsTxbyLBdlxw6yibdWFOpkTDQ'; 
+        const feedSheetID = '1x43HCKQea4W7bSGZ91B7H1mhcKEIZptnFysQd11MT8c'; // New Sheet Link
+
+        const shopURL = `https://docs.google.com/spreadsheets/d/${shopSheetID}/gviz/tq?tqx=out:json`;
+        const commentURL = `https://docs.google.com/spreadsheets/d/${commentSheetID}/gviz/tq?tqx=out:json`;
+        const sliderURL = `https://docs.google.com/spreadsheets/d/${sliderSheetID}/gviz/tq?tqx=out:json`;
+        const feedURL = `https://docs.google.com/spreadsheets/d/${feedSheetID}/gviz/tq?tqx=out:json`;
+
+        function getGoogleMapsDirection() {
+            const destLat = 25.489024;
+            const destLng = 89.832678;
+            showToast("ম্যাপে ডিরেকশন ওপেন হচ্ছে...");
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${destLat},${destLng}`;
+            window.open(url, '_blank');
+        }
+
+        function initApp() { fetchComments(); fetchSliderData(); fetchFeedData(); }
+
+        function toggleMenu() {
+            const drawer = document.getElementById('sideDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            if(drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                overlay.style.display = 'none'; overlay.style.opacity = '0';
+            } else {
+                drawer.classList.add('open');
+                overlay.style.display = 'block'; setTimeout(() => overlay.style.opacity = '1', 10);
+            }
+        }
+
+        function openPage(id, btn) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).style.display = 'block';
+            if(btn) btn.classList.add('active');
+            if(id === 'shop' && allProducts.length === 0) fetchData();
+            window.scrollTo(0,0);
+        }
+
+        async function fetchSliderData() {
+            try {
+                const res = await fetch(sliderURL);
+                const text = await res.text();
+                const json = JSON.parse(text.substr(47).slice(0, -2));
+                let html = json.table.rows.map(r => `
+                    <div class="slide">
+                        <img src="${r.c[0]?.v}">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 15px; color: white;">
+                            <div>${r.c[1]?.v || ''}</div>
+                        </div>
+                    </div>`).join('');
+                document.getElementById('main-slider').innerHTML = html;
+                startAutoSlider();
+            } catch (e) { console.error(e); }
+        }
+
+        function startAutoSlider() {
+            const container = document.getElementById('main-slider');
+            setInterval(() => {
+                const slides = container.querySelectorAll('.slide');
+                if(slides.length === 0) return;
+                const slideWidth = slides[0].offsetWidth + 12;
+                if (container.scrollLeft >= container.scrollWidth - container.offsetWidth - 10) {
+                    container.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    container.scrollBy({ left: slideWidth, behavior: 'smooth' });
+                }
+            }, 4000);
+        }
+
+        async function fetchComments() {
+            try {
+                const res = await fetch(commentURL);
+                const text = await res.text();
+                const json = JSON.parse(text.substr(47).slice(0, -2));
+                const rows = json.table.rows;
+                
+                let html = rows.map(r => {
+                    const link = r.c[3]?.v || '#';
+                    return `
+                    <div class="comment-item" onclick="if('${link}' !== '#') window.open('${link}', '_blank')" style="height:80px; display:flex; align-items:center; gap:12px; padding:0 15px;">
+                        <img src="${r.c[0]?.v || 'https://www.w3schools.com/howto/img_avatar.png'}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                        <div style="flex:1">
+                            <p style="margin:0; font-weight:700; font-size:13px; color:var(--primary-dark);">${r.c[1]?.v || 'Anonymous'}</p>
+                            <p style="margin:0; font-size:12px; color:var(--text-sub);">${r.c[2]?.v || ''}</p>
+                        </div>
+                    </div>`;
+                }).join('');
+                
+                document.getElementById('comment-slider').innerHTML = html;
+                let cur = 0;
+                setInterval(() => {
+                    cur = (cur + 1) % rows.length;
+                    document.getElementById('comment-slider').style.transform = `translateY(-${cur * 80}px)`;
+                }, 3500);
+            } catch (e) { console.error(e); }
+        }
+
+        // NEW: Fetch and Display FB Style Posts
+        async function fetchFeedData() {
+            try {
+                const res = await fetch(feedURL);
+                const text = await res.text();
+                const json = JSON.parse(text.substr(47).slice(0, -2));
+                const rows = json.table.rows;
+
+                let html = rows.map(r => {
+                    const caption = r.c[0]?.v || '';
+                    const img = r.c[1]?.v || '';
+                    const link = r.c[2]?.v || '#';
+
+                    return `
+                    <div class="fb-post">
+                        <div class="fb-post-header">
+                            <img src="https://i.ibb.co/tp7ZtXsj/1000065845.png">
+                            <div>
+                                <h4>পুষ্পবাড়ি</h4>
+                                <span>অফিসিয়াল আপডেট</span>
+                            </div>
+                        </div>
+                        <div class="fb-post-caption">${caption}</div>
+                        ${img ? `<img src="${img}" class="fb-post-image" onclick="previewImage('${img}')">` : ''}
+                        <div style="margin-top:15px; border-top:1px solid #eee; padding-top:10px; display:flex; gap:10px;">
+                            <button onclick="window.open('${link}', '_blank')" style="flex:1; border:none; background:var(--primary-light); color:var(--primary-dark); padding:10px; border-radius:8px; font-weight:700;">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>`;
+                }).join('');
+                document.getElementById('fb-feed-container').innerHTML = html;
+            } catch (e) { document.getElementById('fb-feed-container').innerHTML = 'ডেটা লোড করতে ব্যর্থ।'; }
+        }
+
+        function previewImage(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('fb-lightbox').style.display = 'flex';
+        }
+
+        async function fetchData() {
+            try {
+                const res = await fetch(shopURL);
+                const text = await res.text();
+                const json = JSON.parse(text.substr(47).slice(0, -2));
+                allProducts = json.table.rows.map(r => ({
+                    name: r.c[0]?.v || 'গাছ', price: r.c[1]?.v || 0, img: r.c[2]?.v || ''
+                }));
+                displayProducts(allProducts);
+            } catch (e) { document.getElementById('product-list').innerHTML = 'লোড করা সম্ভব হচ্ছে না।'; }
+        }
+
+        function displayProducts(products) {
+            document.getElementById('product-list').innerHTML = products.map((p) => `
+                <div class="card" onclick="openProductDetails('${p.name}', ${p.price}, '${p.img}')">
+                    <img src="${p.img}">
+                    <h3>${p.name}</h3>
+                    <span class="price-new">৳ ${p.price}</span>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('${p.name}', ${p.price}, '${p.img}')">কিনুন</button>
+                </div>`).join('');
+        }
+
+        function filterProducts() {
+            const term = document.getElementById('search-input').value.toLowerCase();
+            displayProducts(allProducts.filter(p => p.name.toLowerCase().includes(term)));
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            document.getElementById('cart-count').innerText = cart.length;
+            showToast(`${name} যোগ হয়েছে!`);
+        }
+
+        function openCart() {
+            document.getElementById('modal').style.display = 'flex';
+            document.getElementById('cart-view').style.display = 'block';
+            document.getElementById('order-form').style.display = 'none';
+            document.getElementById('product-detail-view').style.display = 'none';
+            const list = document.getElementById('cart-list');
+            if(cart.length === 0) {
+                list.innerHTML = '<div style="text-align:center; padding:30px;"><i class="fa-solid fa-bag-shopping" style="font-size:40px; color:#ddd; margin-bottom:10px;"></i><p>ব্যাগ খালি!</p></div>';
+                document.getElementById('cart-summary').innerHTML = '';
+                document.getElementById('checkout-btn').style.display = 'none';
+            } else {
+                document.getElementById('checkout-btn').style.display = 'block';
+                list.innerHTML = cart.map((item, idx) => `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>৳ ${item.price}</p>
+                        </div>
+                        <i class="fa-solid fa-trash-can" onclick="removeFromCart(${idx})" style="color:#ff4d4d; padding:10px;"></i>
+                    </div>`).join('');
+                const total = cart.reduce((s, i) => s + i.price, 0);
+                document.getElementById('cart-summary').innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:600; color:var(--text-sub);">মোট পরিমাণ:</span>
+                        <span style="font-size:20px; font-weight:800; color:var(--primary-dark);">৳ ${total}</span>
+                    </div>`;
+            }
+        }
+
+        function removeFromCart(idx) { cart.splice(idx, 1); document.getElementById('cart-count').innerText = cart.length; openCart(); }
+        
+        function openProductDetails(name, price, img) {
+            document.getElementById('modal').style.display = 'flex';
+            document.getElementById('cart-view').style.display = 'none';
+            document.getElementById('product-detail-view').style.display = 'block';
+            document.getElementById('detail-img').src = img;
+            document.getElementById('detail-name').innerText = name;
+            document.getElementById('detail-price').innerText = '৳ ' + price;
+            document.getElementById('add-from-detail').onclick = () => { addToCart(name, price, img); closeModal(); };
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        function showOrderForm() { document.getElementById('cart-view').style.display = 'none'; document.getElementById('order-form').style.display = 'block'; }
+        
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.innerText = msg;
+            document.getElementById('toast-container').appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+
+        function sendOrder() {
+            const name = document.getElementById('uName').value;
+            const phone = document.getElementById('uPhone').value;
+            const dist = document.getElementById('uDist').value;
+            const thana = document.getElementById('uThana').value;
+            const addr = document.getElementById('uAddr').value;
+            
+            if(!name || !phone || !dist || !thana || !addr) return alert("দয়া করে সব তথ্য প্রদান করুন।");
+            
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            const items = cart.map(i => i.name).join(', ');
+            
+            const body = `নতুন অর্ডার ডিটেইলস:%0A----------------------%0Aআইটেম: ${items}%0Aমোট টাকা: ৳ ${total}%0A%0Aকাস্টমার ইনফো:%0Aনাম: ${name}%0Aফোন: ${phone}%0Aজেলা: ${dist}%0Aথানা: ${thana}%0Aঠিকানা: ${addr}`;
+            
+            window.location.href = `mailto:mixabbir@gmail.com?subject=New Nursery Order from ${name}&body=${body}`;
+            
+            cart = []; 
+            document.getElementById('cart-count').innerText = 0; 
+            closeModal();
+            showToast("অর্ডার ইমেইল ড্রাফট করা হয়েছে!");
+        }
+    </script>
+</body>
+</html>
+
